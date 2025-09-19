@@ -1,19 +1,24 @@
+from django.contrib.auth.models import AbstractUser
 from django.db import models
 
-
-class User(models.Model):
-    first_name = models.CharField(max_length=255)
-    last_name = models.CharField(max_length=255)
+class CustomUser(AbstractUser):
     email = models.EmailField(unique=True)
-    role = models.CharField(max_length=50)
-    department = models.CharField(max_length=100)
-    password_hash = models.CharField(max_length=255)
+    phone_number = models.CharField(max_length=15, blank=True, null=True)
+    role = models.CharField(max_length=50, choices=[
+        ('project_manager', 'Project Manager'),
+        ('safety_officer', 'Safety Officer'),
+        ('inventory_manager', 'Inventory Manager'),
+        ('accounts_manager', 'Accounts Manager'),
+        ('equipment_manager', 'Equipment Manager'),
+        
+    ], blank=True, null=True)
+    department = models.CharField(max_length=100, blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
     
-    
+    USERNAME_FIELD = 'email'
+    REQUIRED_FIELDS = ['username']  # Keep username required if needed
+
     def __str__(self):
-         return f"{self.first_name} {self.last_name} ({self.email})"
-
-
-
+        return f"{self.first_name} {self.last_name} ({self.email})"
