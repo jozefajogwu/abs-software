@@ -1,0 +1,6 @@
+{
+    "python.analysis.extraPaths": [
+        "./abv_management"
+    ],
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe"
+}
